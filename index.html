@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DG</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <title>Sana Özel Bir Mesaj!</title>
+    <style>
+        :root {
+            --primary-color: #f06292;
+            --secondary-color: #fce4ec;
+            --envelope-color: #ff8aab;
+            --paper-color: #ffffff;
+            --envelope-flap-color: #f44336;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffebee;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Konfetilerin dışarı taşmasını engeller */
+        }
+
+        /* Zarfo Konteyneri */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10; /* Konfetilerden önde olması için */
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        /* Zarf Gövdesi */
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--envelope-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Zarf Kapağı */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid var(--envelope-flap-color); /* Kapak rengi */
+            z-index: 30;
+            transition: transform 0.5s ease;
+            transform-origin: top;
+        }
+
+        /* Mektup Kağıdı */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: var(--paper-color);
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 0.5s ease;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            opacity: 0; /* Başlangıçta gizli */
+            transform: translateY(0); /* Açılmadan önce mektup kağıdının konumu */
+        }
+
+        .letter.visible {
+            opacity: 1; /* Görünür olduğunda */
+            transform: translateY(-120px); /* Yukarı çıkma animasyonu */
+            height: 220px; /* Kağıt yüksekliği artar */
+            transition: opacity 0.5s ease 0.3s, transform 0.5s ease; /* Gecikmeli görünürlük */
+        }
+
+        .letter h1 {
+            font-size: 1.2rem;
+            color: #d32f2f;
+            margin: 0;
+        }
+
+        .letter p {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.4;
+        }
+
+        /* Zarfın Ön Kanatları */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid var(--secondary-color);
+            border-right: 150px solid var(--secondary-color);
+            border-bottom: 100px solid var(--envelope-color);
+            z-index: 20;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        /* Açılma Animasyonu */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 5; /* Kapağın arkaya gitmesi için */
+        }
+
+        /* Kalp İkonu */
+        .heart {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #d32f2f;
+            z-index: 40;
+            clip-path: polygon(50% 0%, 100% 35%, 82% 100%, 50% 80%, 18% 100%, 0% 35%);
+            transition: opacity 0.3s;
+        }
+
+        .open .heart {
+            opacity: 0;
+        }
+
+        .click-me {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: var(--envelope-flap-color);
+            font-weight: bold;
+            animation: blink 1s infinite;
+            pointer-events: none; /* Metnin tıklanmasını engeller */
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Konfeti Stilleri */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #f2d74e; /* Default renk */
+            top: 0; /* Ekranın en üstünden başla */
+            left: 0;
+            z-index: 0; /* Zarfın arkasında kalması için */
+            animation: fall 3s linear forwards; /* Animasyon bittiğinde son konumda kalır */
+            opacity: 0; /* Başlangıçta gizli */
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotateZ(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="toggleLetter()">
+        <div class="envelope">
+            <div class="heart"></div>
+            <div class="letter">
+                <h1>İyi ki Doğdun Bengüüüüüüüü! 🎂</h1>
+                <p><br><strong>Bu sefer unutmadım hahahahah</strong>  <br><br> Her şeyin gönlünce olduğu, bol kahkahalı ve başarılarla dolu unutulmaz bir yıl dilerim.</p>
+                <p><strong>✨</strong></p>
+            </div>
+        </div>
+        <div class="click-me">TIKLAAAAAA! 👆</div>
+    </div>
+
+    <script>
+        function toggleLetter() {
+            const wrapper = document.querySelector('.envelope-wrapper');
+            const letter = document.querySelector('.letter');
+
+            if (!wrapper.classList.contains('open')) {
+                wrapper.classList.add('open');
+                // Mektup açıldıktan sonra konfetileri başlat
+                setTimeout(() => {
+                    letter.classList.add('visible'); // Mesajı görünür yap
+                    createConfetti();
+                }, 500); // Zarfo kapağı açıldıktan sonra başla
+            }
+        }
+
+        function createConfetti() {
+            const confettiCount = 100; // Konfeti sayısı
+            const colors = ['#f2d74e', '#95c3de', '#ff9a91', '#a2d08e', '#d32f2f', '#ffb2c1']; // Konfeti renkleri
+
+            for (let i = 0; i < confettiCount; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 2 + 3) + 's'; // 3-5 saniye arasında
+                confetti.style.animationDelay = (Math.random() * 1) + 's'; // Rastgele gecikme
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+
+                // Animasyon bitince konfetiyi temizle
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+    </script>
+    
+    
+</body>
+</html>
